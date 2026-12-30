@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": { "title": "Generation graph with review loop", "locale": "en", "output": "generation-graph.html", "quality_profile": "showcase" },
+  "layout": { "mode": "auto" },
+  "lanes": [
+    { "id": "main", "label": "LangGraph nodes" },
+    { "id": "ai", "label": "Gemini" },
+    { "id": "out", "label": "Terminal states" }
+  ],
+  "mainPath": ["researcher", "writer", "reviewer", "check", "finalize", "ok"],
+  "nodes": [
+    { "id": "researcher", "lane": "main", "type": "backend", "label": "researcher", "sublabel": "FAISS, k=8, score 0.3", "detail": "Builds an in-memory FAISS index from the topic pages (chunks 1000/100) and retrieves with similarity_score_threshold. Resets revision_attempts to 0." },
+    { "id": "writer", "lane": "main", "type": "backend", "label": "writer", "sublabel": "structured draft per format", "detail": "Uses reviewer feedback on every retry." },
+    { "id": "reviewer", "lane": "main", "type": "backend", "label": "reviewer", "sublabel": "fidelity, pedagogy, format", "detail": "Approves only if fidelity >= 0.80, pedagogy >= 0.75 and format >= 0.75. Adds 1 to revision_attempts on each review." },
+    { "id": "check", "lane": "main", "type": "messagebus", "label": "check_score", "sublabel": "conditional edge" },
+    { "id": "finalize", "lane": "main", "type": "backend", "label": "finalize", "sublabel": "builds EducationalResponse", "detail": "Status is exito when the thresholds are met, otherwise requiere_revision. Sources are added later by the API." },
+    { "id": "emb", "lane": "ai", "type": "external", "label": "Embeddings", "sublabel": "chunks and query" },
+    { "id": "llm", "lane": "ai", "type": "external", "label": "Gemini LLM", "sublabel": "writer and reviewer" },
+    { "id": "ok", "lane": "out", "type": "backend", "label": "exito", "sublabel": "approved content" },
+    { "id": "rev", "lane": "out", "type": "security", "label": "requiere_revision", "sublabel": "3 attempts, not approved" },
+    { "id": "none", "lane": "out", "type": "security", "label": "END, no result", "sublabel": "API answers 422 SIN_CONTEXTO" }
+  ],
+  "edges": [
+    { "id": "e1", "from": "researcher", "to": "writer", "variant": "emphasis" },
+    { "id": "e2", "from": "writer", "to": "reviewer", "variant": "emphasis" },
+    { "id": "e3", "from": "reviewer", "to": "check", "variant": "emphasis" },
+    { "id": "e4", "from": "check", "to": "finalize", "label": "approved", "variant": "emphasis" },
+    { "id": "e5", "from": "finalize", "to": "ok", "label": "thresholds met", "variant": "emphasis" },
+    { "id": "r1", "from": "check", "to": "writer", "label": "rejected, attempts under 3", "variant": "dashed", "role": "branch" },
+    { "id": "r2", "from": "check", "to": "finalize", "label": "attempts at 3", "variant": "security", "role": "branch" },
+    { "id": "r3", "from": "finalize", "to": "rev", "label": "thresholds missed", "variant": "security", "role": "error" },
+    { "id": "r4", "from": "check", "to": "none", "label": "no context or empty draft", "variant": "security", "role": "error" },
+    { "id": "g1", "from": "researcher", "to": "emb", "variant": "dashed" },
+    { "id": "g2", "from": "writer", "to": "llm", "variant": "dashed" },
+    { "id": "g3", "from": "reviewer", "to": "llm", "variant": "dashed" }
+  ],
+  "cards": [
+    { "dot": "amber", "title": "Attempt count", "items": ["The reviewer increments the counter, so at most 3 drafts are written and reviewed.", "After the third rejected review the graph still finalizes, flagged requiere_revision."] }
+  ]
+}

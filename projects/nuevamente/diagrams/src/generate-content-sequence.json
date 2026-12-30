@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": { "title": "Generate content: 201 or 202 pending review", "locale": "en", "output": "generate-content-sequence.html", "quality_profile": "showcase" },
+  "participants": [
+    { "id": "admin", "type": "external", "label": "Admin", "sublabel": "Streamlit UI" },
+    { "id": "student", "type": "external", "label": "Student", "sublabel": "Streamlit UI" },
+    { "id": "api", "type": "backend", "label": "FastAPI", "sublabel": "/api/v1/contenidos" },
+    { "id": "db", "type": "database", "label": "SQLite", "sublabel": "Store" },
+    { "id": "graph", "type": "backend", "label": "LangGraph", "sublabel": "FAISS + agents" },
+    { "id": "gemini", "type": "external", "label": "Gemini", "sublabel": "LLM, embeddings" },
+    { "id": "oci", "type": "cloud", "label": "OCI Object Storage", "sublabel": "backup bucket" }
+  ],
+  "messages": [
+    { "id": "m1", "from": "student", "to": "api", "y": 170, "label": "POST /contenidos (topic, profile, format)", "variant": "emphasis" },
+    { "id": "m2", "from": "api", "to": "db", "y": 200, "label": "check session and topic access", "variant": "default", "detail": "403 TEMA_NO_ASIGNADO if the topic is not assigned; 422 if the topic has no documents." },
+    { "id": "m3", "from": "db", "to": "api", "y": 230, "label": "topic pages", "variant": "return" },
+    { "id": "m4", "from": "api", "to": "graph", "y": 260, "label": "generate_content_with_sources", "variant": "emphasis" },
+    { "id": "m5", "from": "graph", "to": "gemini", "y": 290, "label": "embed chunks and query", "variant": "default" },
+    { "id": "m6", "from": "gemini", "to": "graph", "y": 320, "label": "vectors, top 8 fragments", "variant": "return" },
+    { "id": "m7", "from": "graph", "to": "gemini", "y": 350, "label": "write and review, up to 3 rounds", "variant": "emphasis" },
+    { "id": "m8", "from": "gemini", "to": "graph", "y": 380, "label": "draft and scores", "variant": "return" },
+    { "id": "m9", "from": "graph", "to": "api", "y": 410, "label": "EducationalResponse + fragments", "variant": "return" },
+    { "id": "m10", "from": "api", "to": "db", "y": 440, "label": "save content and sources", "variant": "default" },
+    { "id": "m11", "from": "api", "to": "student", "y": 480, "label": "202 pending, X-Contenido-ID", "variant": "security", "detail": "Student result with status requiere_revision; hidden from the student until approved." },
+    { "id": "m12", "from": "api", "to": "oci", "y": 520, "label": "backup JSON (status exito)", "variant": "dashed" },
+    { "id": "m13", "from": "api", "to": "student", "y": 550, "label": "201 + content", "variant": "return" },
+    { "id": "m14", "from": "admin", "to": "api", "y": 600, "label": "POST /contenidos/{id}/aprobar", "variant": "emphasis" },
+    { "id": "m15", "from": "api", "to": "db", "y": 630, "label": "set aprobado_en", "variant": "default" },
+    { "id": "m16", "from": "api", "to": "oci", "y": 660, "label": "backup approved JSON", "variant": "dashed" },
+    { "id": "m17", "from": "api", "to": "admin", "y": 690, "label": "200 content (visible to student)", "variant": "return" }
+  ],
+  "segments": [
+    { "from": 160, "to": 450, "label": "Generate" },
+    { "from": 465, "to": 500, "label": "Needs review: 202" },
+    { "from": 505, "to": 565, "label": "Approved at once: 201" },
+    { "from": 580, "to": 705, "label": "Admin approval" }
+  ],
+  "cards": [
+    { "dot": "amber", "title": "OCI is best effort", "items": ["Backup errors are logged, never returned to the caller.", "POST /rechazar deletes the pending item and answers 204."] },
+    { "dot": "cyan", "title": "Admins", "items": ["An admin request is never held as pending: it returns 201 even with requiere_revision.", "Only exito content is backed up on creation."] }
+  ]
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grafo · Jose Luis Dubrez</title>
+<meta name="description" content="Multi-tenant SaaS ecosystem for biometric attendance control.">
+<script>
+(function(){var d=document.documentElement;d.classList.add('js');var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.dataset.theme=t;var l=localStorage.getItem('lang')||((navigator.language||'en').startsWith('es')?'es':'en');d.lang=l;})();
+</script>
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/styles.css?v=24">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grid-bg"></div></div>
+<div class="cursor-glow" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href="../../index.html">JL<b>D</b></a>
+    <div class="controls">
+      <button class="switch lang" id="lang-switch" role="switch" aria-label="Language">
+        <span class="l en">EN</span><span class="l es">ES</span><span class="knob" id="lang-knob">EN</span>
+      </button>
+      <button class="switch" id="theme-switch" role="switch" aria-label="Toggle dark mode">
+        <span class="knob">
+          <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </span>
+      </button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="case-hero">
+    <div class="container">
+      <a class="back-link reveal" href="../../index.html#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span data-i18n="ui.back">Back to portfolio</span></a>
+      <div class="case-title reveal">
+        <div class="ico">🕒</div>
+        <h1>Grafo <a class="live-pill" href="https://grafo.biz" target="_blank" rel="noopener" aria-label="grafo.biz"><i></i><span data-i18n="grafo.live">Live</span><em>· grafo.biz ↗</em></a></h1>
+      </div>
+      <div class="reveal" style="--d:.12s"><p class="lead" data-i18n="grafo.tagline">Multi-tenant SaaS ecosystem for biometric attendance control.</p></div>
+      <div class="chips reveal" style="--d:.18s"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">Angular</span><span class="chip">Tailwind</span><span class="chip">Capacitor</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span><span class="chip">Caddy</span><span class="chip">GitHub Actions</span></div>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <div class="two">
+        <div class="skill reveal"><h3 data-i18n="ui.problem">The problem</h3><p data-i18n="grafo.problem">Companies need to control employee attendance with reliable biometric clock-ins, keep each company&#x27;s data strictly isolated, and have several apps share one login.</p></div>
+        <div class="skill reveal" style="--d:.08s"><h3 data-i18n="ui.solution">The solution</h3><p data-i18n="grafo.solution">A shared platform with a single login and an app launcher. Attendance is the first app built; each new app lives on its own subdomain and joins the platform without touching the others.</p></div>
+        
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <p class="eyebrow reveal" data-i18n="ui.highlights">Highlights</p>
+      <ul class="hl reveal"><li data-i18n="grafo.h0">Tenant isolation enforced by the database with PostgreSQL Row-Level Security.</li><li data-i18n="grafo.h1">One web panel and a mobile app (Capacitor) on the same Angular codebase.</li><li data-i18n="grafo.h2">Stateless sessions with JWT in a header, no cookies.</li><li data-i18n="grafo.h3">Wildcard DNS plus an auto-configuring reverse proxy: a new app gets its subdomain and TLS certificate by just declaring labels.</li><li data-i18n="grafo.h4">Push to main builds the image, publishes it and redeploys the stack automatically.</li><li data-i18n="grafo.h5">Architecture rules enforced by tooling: ArchUnit tests, commit hooks and a code-style gate in CI.</li></ul>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <p class="eyebrow reveal" data-i18n="ui.diagrams">Architecture diagrams</p>
+      <p class="hint reveal" data-i18n="ui.diagrams_hint">Interactive: pan, zoom and hover the nodes.</p>
+      <div class="dviewer reveal">
+        <div class="dtabs" role="tablist"><button class="dtab" role="tab" aria-selected="true" data-src="diagrams/ecosystem-architecture.html" data-i18n="grafo.d0">Ecosystem architecture</button><button class="dtab" role="tab" aria-selected="false" data-src="diagrams/clock-in-sequence.html" data-i18n="grafo.d1">Clock-in sequence</button><button class="dtab" role="tab" aria-selected="false" data-src="diagrams/event-dataflow.html" data-i18n="grafo.d2">Event data flow</button></div>
+        <div class="dframe"><iframe id="dframe" title="diagram" src="diagrams/ecosystem-architecture.html" loading="lazy"></iframe></div>
+        <a class="btn" id="dfull" href="diagrams/ecosystem-architecture.html" target="_blank" rel="noopener" data-i18n="ui.fullscreen">Open full screen ↗</a>
+      </div>
+    </div>
+  </section>
+  
+</main>
+<footer>© <span id="year"></span> Jose Luis Dubrez</footer>
+<button class="totop" id="totop" aria-label="Back to top">↑</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
+  <div class="lb-bar">
+    <span class="lb-title" id="lb-title"></span>
+    <button class="lb-close" id="lb-close" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span data-i18n="ui.close">Close</span><kbd aria-hidden="true">Esc</kbd></button>
+  </div>
+  <div class="lb-stage"><img alt=""></div>
+</div>
+<script>window.ES_EXTRA={"grafo.badge": "En producción", "grafo.tagline": "Ecosistema SaaS multitenant para control de asistencias por marcación biométrica.", "grafo.problem": "Las empresas necesitan controlar la asistencia con marcaciones biométricas confiables, aislar estrictamente los datos de cada empresa y que varias apps compartan un solo login.", "grafo.solution": "Una plataforma compartida con un solo login y un launcher de apps. Asistencias es la primera app; cada app nueva vive en su propio subdominio y se suma sin tocar a las demás.", "grafo.h0": "Aislamiento por tenant garantizado por la base de datos con Row-Level Security de PostgreSQL.", "grafo.h1": "Un panel web y una app móvil (Capacitor) sobre el mismo código Angular.", "grafo.h2": "Sesiones sin estado con JWT en un header, sin cookies.", "grafo.h3": "DNS wildcard y un proxy inverso autoconfigurable: una app nueva obtiene subdominio y certificado TLS solo con declarar etiquetas.", "grafo.h4": "Cada push a main construye la imagen, la publica y redespliega el stack automáticamente.", "grafo.h5": "Reglas de arquitectura impuestas por herramientas: tests ArchUnit, hooks de commit y una compuerta de estilo en CI.", "grafo.d0": "Arquitectura del ecosistema", "grafo.d1": "Secuencia de marcación", "grafo.d2": "Flujo de eventos", "grafo.live": "En vivo", "ui.close": "Cerrar", "ui.back": "Volver al portfolio", "ui.problem": "El problema", "ui.solution": "La solución", "ui.highlights": "Puntos destacados", "ui.diagrams": "Diagramas de arquitectura", "ui.diagrams_hint": "Interactivos: mové, hacé zoom y pasá el mouse sobre los nodos.", "ui.fullscreen": "Abrir en pantalla completa ↗"};</script>
+<script src="../../assets/main.js?v=3"></script>
+<script src="../../assets/project.js?v=6"></script>
+</body>
+</html>

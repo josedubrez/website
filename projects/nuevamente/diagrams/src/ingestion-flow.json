@@ -1,0 +1,255 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Document ingestion flow",
+    "locale": "en",
+    "output": "ingestion-flow.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "lanes": [
+    {
+      "id": "api",
+      "label": "Admin API"
+    },
+    {
+      "id": "proc",
+      "label": "Extraction"
+    },
+    {
+      "id": "keep",
+      "label": "Persistence"
+    },
+    {
+      "id": "ex",
+      "label": "Rejections",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "upload",
+    "validate",
+    "extract",
+    "limits",
+    "text",
+    "save",
+    "backup",
+    "done"
+  ],
+  "nodes": [
+    {
+      "id": "upload",
+      "lane": "api",
+      "type": "frontend",
+      "label": "Upload document",
+      "sublabel": "POST /documentos or /texto",
+      "detail": "Admin only (router dependency require_admin). /documentos/texto wraps pasted text as documento.txt."
+    },
+    {
+      "id": "validate",
+      "lane": "api",
+      "type": "backend",
+      "label": "Validate file",
+      "sublabel": "name, type, not empty",
+      "detail": "Accepts .pdf, .md, .txt. At most 10 MiB read from the upload."
+    },
+    {
+      "id": "extract",
+      "lane": "proc",
+      "type": "backend",
+      "label": "Extract text",
+      "sublabel": "pypdf per page, MD/TXT UTF-8",
+      "detail": "PDFs: rejects encrypted files and more than 100 pages, then reads page by page. MD/TXT decode as utf-8-sig."
+    },
+    {
+      "id": "limits",
+      "lane": "proc",
+      "type": "backend",
+      "label": "Clean and cap size",
+      "sublabel": "max 250k characters",
+      "detail": "Each page is cleaned and normalized; pages with 10 characters or less are dropped."
+    },
+    {
+      "id": "text",
+      "lane": "proc",
+      "type": "backend",
+      "label": "Usable text?",
+      "sublabel": "at least one page kept"
+    },
+    {
+      "id": "save",
+      "lane": "keep",
+      "type": "database",
+      "label": "Save to SQLite",
+      "sublabel": "text pages + original blob"
+    },
+    {
+      "id": "backup",
+      "lane": "keep",
+      "type": "cloud",
+      "label": "Backup original",
+      "sublabel": "OCI documentos/ prefix",
+      "detail": "upload_document runs with raise_on_error=False; a failure is logged and the API still answers 201."
+    },
+    {
+      "id": "done",
+      "lane": "keep",
+      "type": "backend",
+      "label": "201 summary",
+      "sublabel": "document id and title"
+    },
+    {
+      "id": "r_auth",
+      "lane": "ex",
+      "type": "security",
+      "label": "401 or 403",
+      "sublabel": "not an admin"
+    },
+    {
+      "id": "r_type",
+      "lane": "ex",
+      "type": "security",
+      "label": "415 or 422",
+      "sublabel": "bad type, name or empty"
+    },
+    {
+      "id": "r_size",
+      "lane": "ex",
+      "type": "security",
+      "label": "413 file too large",
+      "sublabel": "over 10 MiB"
+    },
+    {
+      "id": "r_limits",
+      "lane": "ex",
+      "type": "security",
+      "label": "413 over limits",
+      "sublabel": "100 pages or 250k chars",
+      "detail": "The page limit is checked right after opening the PDF; the character limit while pages are extracted."
+    },
+    {
+      "id": "r_pdf",
+      "lane": "ex",
+      "type": "security",
+      "label": "422 PDF",
+      "sublabel": "encrypted or unreadable"
+    },
+    {
+      "id": "r_text",
+      "lane": "ex",
+      "type": "security",
+      "label": "422 no text",
+      "sublabel": "scanned PDF needs OCR"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "upload",
+      "to": "validate",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e2",
+      "from": "validate",
+      "to": "extract",
+      "label": "valid",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e3",
+      "from": "extract",
+      "to": "limits",
+      "label": "readable",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e4",
+      "from": "limits",
+      "to": "text",
+      "label": "within limits",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e5",
+      "from": "text",
+      "to": "save",
+      "label": "yes",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e6",
+      "from": "save",
+      "to": "backup",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e7",
+      "from": "backup",
+      "to": "done",
+      "label": "ok or logged",
+      "variant": "emphasis"
+    },
+    {
+      "id": "x1",
+      "from": "upload",
+      "to": "r_auth",
+      "label": "no admin session",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "id": "x2",
+      "from": "validate",
+      "to": "r_type",
+      "label": "invalid",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "id": "x3",
+      "from": "validate",
+      "to": "r_size",
+      "label": "over 10 MiB",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "id": "x4",
+      "from": "extract",
+      "to": "r_pdf",
+      "label": "encrypted",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "id": "x5",
+      "from": "limits",
+      "to": "r_limits",
+      "label": "over limits",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "id": "x6",
+      "from": "text",
+      "to": "r_text",
+      "label": "no",
+      "variant": "security",
+      "role": "error"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Order matters",
+      "items": [
+        "SQLite is written first; the OCI backup comes after.",
+        "An OCI failure never rolls back or blocks the stored document."
+      ]
+    }
+  ]
+}

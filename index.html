@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jose Luis Dubrez · Senior Fullstack Engineer</title>
+<meta name="description" content="Senior Fullstack Engineer with 10 years of experience in Java and Spring Boot, distributed architecture and cloud migrations.">
+<script>
+(function(){var d=document.documentElement;d.classList.add('js');var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.dataset.theme=t;var l=localStorage.getItem('lang')||((navigator.language||'en').startsWith('es')?'es':'en');d.lang=l;})();
+</script>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/styles.css?v=24">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grid-bg"></div></div>
+<div class="cursor-glow" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href="#top">JL<b>D</b></a>
+    <nav class="links" id="menu">
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#experience" data-i18n="nav.experience">Experience</a>
+      <a href="#projects" data-i18n="nav.projects">Projects</a>
+      <a href="#skills" data-i18n="nav.skills">Skills</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="controls">
+      <button class="switch lang" id="lang-switch" role="switch" aria-label="Language">
+        <span class="l en">EN</span><span class="l es">ES</span><span class="knob" id="lang-knob">EN</span>
+      </button>
+      <button class="switch" id="theme-switch" role="switch" aria-label="Toggle dark mode">
+        <span class="knob">
+          <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </span>
+      </button>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" id="about">
+    <div class="container">
+      <div>
+        <span class="pill reveal"><i></i><span data-i18n="hero.location">Asunción, Paraguay</span></span>
+        <h1 class="reveal" style="--d:.08s">Jose Luis<br><span class="grad">Dubrez</span></h1>
+        <div class="typing reveal" style="--d:.16s"><span id="typed">Senior Fullstack Engineer</span><span class="cur"></span></div>
+        <p class="lead reveal" style="--d:.24s" data-i18n="hero.summary">Senior Fullstack Engineer with 10 years of experience, specializing in the Java (Spring Boot) ecosystem, distributed architecture, and migrating enterprise systems to the cloud (AWS). Experienced in architecture decisions, database optimization, and development best practices.</p>
+        <div class="btns reveal" style="--d:.32s">
+          <a class="btn primary" href="#projects"><span data-i18n="hero.cta1">See my projects</span> →</a>
+          <a class="btn" href="cv/cv-jose-luis-dubrez-2026-en.pdf?v=20261231a" data-cv>↓ <span data-i18n="hero.cv">Download CV</span></a>
+        </div>
+        <div class="chips reveal" style="--d:.4s">
+          <a class="chip" href="tel:+595981679841">(+595) 981 679 841</a>
+          <a class="chip" href="mailto:jldubrez@gmail.com">jldubrez@gmail.com</a>
+          <a class="chip" href="https://linkedin.com/in/josedubrez" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="chip" href="https://github.com/josedubrez" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <div class="avatar-wrap reveal" style="--d:.2s">
+        <div class="avatar-frame"><img class="avatar" src="assets/profile.jpg" alt="Jose Luis Dubrez" width="1024" height="1024"></div>
+        <span class="float-tag t1">☕ Java · Spring</span>
+        <span class="float-tag t2">☁️ AWS · Kafka</span>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true"></div>
+  </section>
+
+  <section style="padding-top:2rem">
+    <div class="container">
+      <div class="stats">
+        <div class="stat reveal"><b data-count="10" data-suffix="+">0</b><span data-i18n="stat.years">years of experience</span></div>
+        <div class="stat reveal" style="--d:.08s"><b data-count="50" data-suffix="+">0</b><span data-i18n="stat.companies">companies using my invoicing module</span></div>
+        <div class="stat reveal" style="--d:.16s"><b data-count="1000" data-prefix="~">0</b><span data-i18n="stat.events">Kafka events per day</span></div>
+      </div>
+      <div class="marquee reveal" aria-hidden="true">
+        <div class="track" id="track"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <p class="eyebrow reveal" data-i18n="nav.experience">Experience</p>
+      <h2 class="reveal" data-i18n="exp.title">Where I've worked</h2>
+      <div class="xp reveal">
+        <div class="tabs" role="tablist" aria-orientation="vertical">
+          <button class="tab" role="tab" aria-selected="true" aria-controls="p1" id="t1"><strong>ITTI</strong><small data-i18n="job1.date">Dec 2024 – Present</small></button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2" tabindex="-1"><strong>Pegasus Sistemas</strong><small data-i18n="job2.date">Mar 2023 – Nov 2024</small></button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p3" id="t3" tabindex="-1"><strong>Sanatorio Migone</strong><small data-i18n="job3.date">Sep 2023 – Feb 2024</small></button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p4" id="t4" tabindex="-1"><strong>Pegasus Sistemas</strong><small data-i18n="job4.date">Oct 2018 – Aug 2022</small></button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p5" id="t5" tabindex="-1"><strong>Casa Grutter</strong><small data-i18n="job5.date">Feb 2018 – Sep 2018</small></button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p6" id="t6" tabindex="-1"><strong>Kove</strong><small data-i18n="job6.date">Jun 2017 – Jan 2018</small></button>
+        </div>
+        <div>
+          <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+            <h3>Senior Fullstack Engineer · <span>ITTI</span></h3><div class="when" data-i18n="job1.date">Dec 2024 – Present</div>
+            <ul>
+              <li data-i18n="job1.b2">Led the strategic migration of a core financial system to AWS, ensuring high availability and cloud compatibility.</li>
+              <li data-i18n="job1.b3">Led the team's AI adoption through a Spec-Driven Development framework, with skills and subagents that speed up delivery.</li>
+              <li data-i18n="job1.b4">Designed an event-driven architecture on Apache Kafka for notifications and emails, processing 500 to 1,000 events per day.</li>
+              <li data-i18n="job1.b5">Built integration flows with Apache Camel for external services (SOAP, REST) and messaging protocols.</li>
+              <li data-i18n="job1.b6">Improved performance with Spring Data Redis caching and New Relic APM for monitoring and observability.</li>
+              <li data-i18n="job1.b7">End-to-end design of collections campaigns, automated customer segmentation, loans, payments, cash management and treasury modules.</li>
+            </ul>
+            <div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">Kafka</span><span class="chip">Camel</span><span class="chip">AWS</span><span class="chip">Docker</span><span class="chip">Redis</span><span class="chip">PostgreSQL</span><span class="chip">Liquibase</span><span class="chip">Jmix</span><span class="chip">Vaadin</span><span class="chip">Jenkins</span><span class="chip">New Relic</span></div>
+          </div>
+          <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+            <h3>Senior Fullstack Engineer · <span>Pegasus Sistemas</span></h3><div class="when" data-i18n="job2.date">Mar 2023 – Nov 2024</div>
+            <ul>
+              <li data-i18n="job2.b1">Modernized key ERP modules from a legacy codebase to a decoupled architecture on Spring Boot 3 and Angular 17.</li>
+              <li data-i18n="job2.b2">Built the Electronic Invoicing module, in production and adopted by more than 50 client companies.</li>
+              <li data-i18n="job2.b3">Implemented a background synchronizer and a centralized document management portal for electronic receipts.</li>
+            </ul>
+            <div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot 3</span><span class="chip">Angular 17</span><span class="chip">TypeScript</span><span class="chip">Angular Material</span><span class="chip">PostgreSQL</span><span class="chip">SQL Server</span></div>
+          </div>
+          <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+            <h3>Fullstack Developer · <span>Sanatorio Migone</span></h3><div class="when" data-i18n="job3.date">Sep 2023 – Feb 2024</div>
+            <ul>
+              <li data-i18n="job3.b1">Maintained and evolved the institutional web portal for patients and medical staff, reducing response times for service queries.</li>
+              <li data-i18n="job3.b2">Implemented electronic invoicing in line with legal requirements for the three companies of the economic group.</li>
+            </ul>
+            <div class="chips"><span class="chip">Java EE</span><span class="chip">JSP</span><span class="chip">jQuery</span><span class="chip">Bootstrap</span><span class="chip">Oracle Database</span></div>
+          </div>
+          <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+            <h3>Fullstack Developer · <span>Pegasus Sistemas</span></h3><div class="when" data-i18n="job4.date">Oct 2018 – Aug 2022</div>
+            <ul>
+              <li data-i18n="job4.b1">Built an operations management system for restaurants and customer loyalty platforms from the ground up.</li>
+              <li data-i18n="job4.b2">Extended and supported core ERP modules for supermarket chains, distributors and gas station networks.</li>
+            </ul>
+            <div class="chips"><span class="chip">Java</span><span class="chip">JavaFX</span><span class="chip">PowerBuilder</span><span class="chip">PostgreSQL</span><span class="chip">SQL Server</span><span class="chip">MySQL</span></div>
+          </div>
+          <div class="panel" role="tabpanel" id="p5" aria-labelledby="t5" hidden>
+            <h3>Software Developer · <span>Casa Grutter</span></h3><div class="when" data-i18n="job5.date">Feb 2018 – Sep 2018</div>
+            <ul>
+              <li data-i18n="job5.b1">Maintained the internal corporate ERP and delivered new features.</li>
+              <li data-i18n="job5.b2">Developed custom software for promotional campaigns and product inventory.</li>
+            </ul>
+            <div class="chips"><span class="chip">Java</span><span class="chip">JavaFX</span><span class="chip">Oracle Forms &amp; Reports</span><span class="chip">PL/SQL</span></div>
+          </div>
+          <div class="panel" role="tabpanel" id="p6" aria-labelledby="t6" hidden>
+            <h3>Software Developer · <span>Kove</span></h3><div class="when" data-i18n="job6.date">Jun 2017 – Jan 2018</div>
+            <ul>
+              <li data-i18n="job6.b1">Developed sports management modules within the company's multi-tenant SaaS ERP platform.</li>
+            </ul>
+            <div class="chips"><span class="chip">Oracle APEX</span><span class="chip">PL/SQL</span><span class="chip">JavaScript</span><span class="chip">Oracle Database</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <p class="eyebrow reveal" data-i18n="nav.projects">Projects</p>
+      <h2 class="reveal" data-i18n="proj.title">Things I've built on my own</h2>
+      <div class="grid">
+        <article class="card reveal tilt">
+          <div class="card-head"><div class="ico">🕒</div><h3>Grafo <a class="live-pill" href="https://grafo.biz" target="_blank" rel="noopener" aria-label="grafo.biz"><i></i><span data-i18n="proj.live">Live</span><em>· grafo.biz ↗</em></a></h3></div>
+          <p data-i18n="proj.grafo.desc">Multi-tenant SaaS ecosystem for biometric attendance control, with a shared base and a single login. Row-Level Security isolation per tenant, web panel and mobile app, automated deploy to a VPS.</p>
+          <div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">Angular</span><span class="chip">Tailwind</span><span class="chip">Capacitor</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span><span class="chip">Caddy</span></div>
+          <a class="more" href="projects/grafo/" data-i18n="proj.more">View case study →</a>
+        </article>
+        <article class="card reveal tilt" style="--d:.1s">
+          <div class="card-head"><div class="ico">🧭</div><h3>Claims Classifier <a class="gh-pill" href="https://github.com/josedubrez/claims-classifier" target="_blank" rel="noopener" aria-label="GitHub: Claims Classifier"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub ↗</span></a></h3></div>
+          <p data-i18n="proj.claims.desc">Claims intake and classification. A LangGraph4j workflow detects the module, fetches related incidents through a read-only MCP server, applies priority rules and suggests actions. Heuristic or LLM assessor, hexagonal ports and adapters.</p>
+          <div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">Spring AI</span><span class="chip">LangGraph4j</span><span class="chip">MCP</span><span class="chip">Angular</span><span class="chip">PostgreSQL</span></div>
+          <a class="more" href="projects/claims-classifier/" data-i18n="proj.more">View case study →</a>
+        </article>
+        <article class="card reveal tilt" style="--d:.2s">
+          <div class="card-head"><div class="ico">📥</div><h3>Vendor Inbox <a class="gh-pill" href="https://github.com/josedubrez/vendor-inbox" target="_blank" rel="noopener" aria-label="GitHub: Vendor Inbox"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub ↗</span></a></h3></div>
+          <p data-i18n="proj.vendor.desc">Triage of vendor commercial documents (invoices, purchase orders, delivery notes, credit notes, quotations). Stores, classifies, extracts data, prioritizes and suggests actions, with idempotent ingestion of text, JSON, XML and CSV.</p>
+          <div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">Spring AI</span><span class="chip">LangGraph4j</span><span class="chip">MCP</span><span class="chip">Angular</span><span class="chip">PostgreSQL</span></div>
+          <a class="more" href="projects/vendor-inbox/" data-i18n="proj.more">View case study →</a>
+        </article>
+        <article class="card reveal tilt" style="--d:.3s">
+          <div class="card-head"><div class="ico">🧠</div><h3>NuevaMente <span class="badge" data-i18n="proj.badge.hack">Team hackathon</span></h3></div>
+          <p data-i18n="proj.hack.desc">E-learning platform built in a team hackathon: internal documents become flashcards, quizzes and summaries through a LangGraph pipeline with a reviewer agent that checks every output against its sources. I worked on the FastAPI backend.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">LangGraph</span><span class="chip">FAISS</span><span class="chip">Gemini</span><span class="chip">Streamlit</span><span class="chip">OCI</span></div>
+          <a class="more" href="projects/nuevamente/" data-i18n="proj.more">View case study →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <p class="eyebrow reveal" data-i18n="nav.skills">Skills</p>
+      <h2 class="reveal" data-i18n="sk.title">My toolbox</h2>
+      <div class="skills">
+        <div class="skill reveal"><h3 data-i18n="sk.lang">Languages &amp; Frameworks</h3><div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">Spring Cloud</span><span class="chip">Spring AI</span><span class="chip">Groovy</span><span class="chip">Vaadin</span><span class="chip">Jmix</span><span class="chip">Angular</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">Python</span><span class="chip">FastAPI</span></div></div>
+        <div class="skill reveal" style="--d:.08s"><h3 data-i18n="sk.arch">Architecture &amp; Messaging</h3><div class="chips"><span class="chip">Apache Kafka</span><span class="chip">Event-Driven Architecture</span><span class="chip">Microservices</span><span class="chip">REST APIs</span><span class="chip">RAG</span><span class="chip">LangGraph</span></div></div>
+        <div class="skill reveal" style="--d:.16s"><h3 data-i18n="sk.cloud">Cloud &amp; DevOps</h3><div class="chips"><span class="chip">AWS (S3, EC2)</span><span class="chip">Oracle Cloud (OCI)</span><span class="chip">Jenkins</span><span class="chip">Docker</span><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Gradle</span><span class="chip">Maven</span><span class="chip">Liquibase</span><span class="chip">New Relic</span></div></div>
+        <div class="skill reveal" style="--d:.24s"><h3 data-i18n="sk.db">Databases &amp; Testing</h3><div class="chips"><span class="chip">PostgreSQL</span><span class="chip">Oracle DB</span><span class="chip">SQL Server</span><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">Redis</span><span class="chip">JUnit</span><span class="chip">Mockito</span></div></div>
+      </div>
+      <div class="edu" style="margin-top:1.2rem">
+        <div class="skill reveal"><h3 data-i18n="edu.title">Education</h3><strong data-i18n="edu.degree">Computer Science Engineering</strong><br><small>Universidad Columbia del Paraguay · <span data-i18n="edu.grad">Graduated 2021</span></small></div>
+        <div class="skill reveal" style="--d:.08s"><h3 data-i18n="edu.langs">Languages</h3><strong data-i18n="edu.langsval">Spanish (Native) · English (B1/B2)</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="container">
+      <p class="eyebrow reveal" data-i18n="nav.contact">Contact</p>
+      <h2 class="reveal" data-i18n="contact.title">Let's build something together</h2>
+      <div class="btns reveal">
+        <a class="btn primary" href="mailto:jldubrez@gmail.com">✉ jldubrez@gmail.com</a>
+        <a class="btn" href="https://linkedin.com/in/josedubrez" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/josedubrez" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="tel:+595981679841">(+595) 981 679 841</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="year"></span> Jose Luis Dubrez</footer>
+<button class="totop" id="totop" aria-label="Back to top">↑</button>
+<script src="assets/main.js?v=5"></script>
+</body>
+</html>

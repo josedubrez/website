@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": { "title": "NuevaMente component architecture", "locale": "en", "output": "component-architecture.html", "quality_profile": "showcase" },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "ui", "type": "frontend", "label": "Streamlit UI", "sublabel": "pages, views, API client" },
+    { "id": "boot", "type": "backend", "label": "Embedded boot", "sublabel": "arranque.py, ARRANCAR_BACKEND=1" },
+    { "id": "api", "type": "backend", "label": "FastAPI routers", "sublabel": "sesion, usuarios, temas, documentos, contenidos" },
+    { "id": "auth", "type": "security", "label": "Auth and throttle", "sublabel": "Argon2, Bearer sessions, login lock" },
+    { "id": "extract", "type": "backend", "label": "Document extraction", "sublabel": "pypdf, MD/TXT, size limits" },
+    { "id": "store", "type": "database", "label": "SQLite Store", "sublabel": "schema v4, text and originals" },
+    { "id": "graph", "type": "backend", "label": "LangGraph workflow", "sublabel": "researcher, writer, reviewer, finalize" },
+    { "id": "faiss", "type": "database", "label": "FAISS index", "sublabel": "in memory per request, cached vectors" },
+    { "id": "gemini", "type": "external", "label": "Google Gemini", "sublabel": "LLM and embeddings" },
+    { "id": "oci", "type": "cloud", "label": "OCI Object Storage", "sublabel": "documents and approved JSON" }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Streamlit Community Cloud process (live demo)", "wraps": ["ui", "boot", "api", "auth", "extract", "store", "graph", "faiss"] }
+  ],
+  "connections": [
+    { "id": "http", "from": "ui", "to": "api", "label": "HTTP /api/v1 + Bearer", "variant": "emphasis" },
+    { "id": "start", "from": "boot", "to": "api", "label": "starts uvicorn thread", "variant": "dashed" },
+    { "id": "login", "from": "api", "to": "auth", "label": "login, sessions" },
+    { "id": "users", "from": "auth", "to": "store", "label": "users, sessions, attempts", "variant": "dashed" },
+    { "id": "parse", "from": "api", "to": "extract", "label": "uploaded files" },
+    { "id": "rw", "from": "api", "to": "store", "label": "topics, content, docs", "variant": "emphasis" },
+    { "id": "gen", "from": "api", "to": "graph", "label": "generate content", "variant": "emphasis" },
+    { "id": "ret", "from": "graph", "to": "faiss", "label": "retrieve k=8" },
+    { "id": "llm", "from": "graph", "to": "gemini", "label": "writer and reviewer calls", "variant": "emphasis" },
+    { "id": "emb", "from": "faiss", "to": "gemini", "label": "embeddings", "variant": "dashed" },
+    { "id": "bak", "from": "api", "to": "oci", "label": "backup, errors only logged", "variant": "dashed" }
+  ],
+  "cards": [
+    { "dot": "amber", "title": "Hosting caveat", "items": ["On Streamlit Cloud the API runs in the same process as the UI.", "The disk is wiped on restart; demo accounts and topics are reloaded at boot."] },
+    { "dot": "cyan", "title": "Roles", "items": ["Admin: uploads documents, creates topics, assigns students, approves pending content.", "Student: generates content only for assigned topics."] }
+  ]
+}

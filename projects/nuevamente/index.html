@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NuevaMente · Jose Luis Dubrez</title>
+<meta name="description" content="Institutional e-learning platform that turns internal documents into flashcards, quizzes and summaries, grounded in the sources and checked by a reviewer agent.">
+<script>
+(function(){var d=document.documentElement;d.classList.add('js');var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.dataset.theme=t;var l=localStorage.getItem('lang')||((navigator.language||'en').startsWith('es')?'es':'en');d.lang=l;})();
+</script>
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/styles.css?v=24">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grid-bg"></div></div>
+<div class="cursor-glow" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href="../../index.html">JL<b>D</b></a>
+    <div class="controls">
+      <button class="switch lang" id="lang-switch" role="switch" aria-label="Language">
+        <span class="l en">EN</span><span class="l es">ES</span><span class="knob" id="lang-knob">EN</span>
+      </button>
+      <button class="switch" id="theme-switch" role="switch" aria-label="Toggle dark mode">
+        <span class="knob">
+          <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </span>
+      </button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="case-hero">
+    <div class="container">
+      <a class="back-link reveal" href="../../index.html#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span data-i18n="ui.back">Back to portfolio</span></a>
+      <div class="case-title reveal">
+        <div class="ico">🧠</div>
+        <h1>NuevaMente <span class="badge" data-i18n="nuevamente.badge">Team hackathon</span></h1>
+      </div>
+      <div class="reveal" style="--d:.12s"><p class="lead" data-i18n="nuevamente.tagline">Institutional e-learning platform that turns internal documents into flashcards, quizzes and summaries, grounded in the sources and checked by a reviewer agent.</p></div>
+      <div class="chips reveal" style="--d:.18s"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">LangGraph</span><span class="chip">FAISS</span><span class="chip">Gemini</span><span class="chip">Streamlit</span><span class="chip">SQLite</span><span class="chip">OCI Object Storage</span></div>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <div class="two">
+        <div class="skill reveal"><h3 data-i18n="ui.problem">The problem</h3><p data-i18n="nuevamente.problem">Passive reading of manuals and policies has low retention, instructional design is slow when done by hand, and generated content is risky in regulated sectors like health and fintech because of hallucinations.</p></div>
+        <div class="skill reveal" style="--d:.08s"><h3 data-i18n="ui.solution">The solution</h3><p data-i18n="nuevamente.solution">Admins upload documents and assign topics to students. A LangGraph pipeline retrieves the relevant fragments, writes the material in the requested format and a reviewer agent scores it before a student sees it, with cited sources.</p></div>
+        <div class="skill role reveal"><h3 data-i18n="ui.role">My contribution</h3><p data-i18n="nuevamente.role">Team project, built during the hackathon. My contribution was on the backend/API track: generation contracts per topic with error handling, the SQLite schema v4 migration with a centralized data Store, content generation per topic with permissions and admin review, and topic creation with documents.</p></div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <p class="eyebrow reveal" data-i18n="ui.highlights">Highlights</p>
+      <ul class="hl reveal"><li data-i18n="nuevamente.h0">Review loop: a reviewer agent scores source fidelity, pedagogical quality and format; below the thresholds the writer retries, up to 3 attempts.</li><li data-i18n="nuevamente.h1">Content that is never approved is returned as requires-review instead of being passed off as valid.</li><li data-i18n="nuevamente.h2">Roles: students generate only for assigned topics; their pending results wait for admin approval.</li><li data-i18n="nuevamente.h3">Five output formats (flashcards, quiz, tutorial, summary, script) with structured output and cited sources.</li><li data-i18n="nuevamente.h4">Safe uploads: PDF, Markdown and text with size, page and character limits; encrypted and scanned PDFs are rejected with clear errors.</li><li data-i18n="nuevamente.h5">Argon2 password hashing, Bearer sessions and login throttling; originals and approved content backed up to OCI Object Storage.</li><li data-i18n="nuevamente.h6">Around 400 automated tests across the graph, API, OCI storage and UI.</li></ul>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <p class="eyebrow reveal" data-i18n="ui.diagrams">Architecture diagrams</p>
+      <p class="hint reveal" data-i18n="ui.diagrams_hint">Interactive: pan, zoom and hover the nodes.</p>
+      <div class="dviewer reveal">
+        <div class="dtabs" role="tablist"><button class="dtab" role="tab" aria-selected="true" data-src="diagrams/component-architecture.html" data-i18n="nuevamente.d0">Component architecture</button><button class="dtab" role="tab" aria-selected="false" data-src="diagrams/ingestion-flow.html" data-i18n="nuevamente.d1">Document ingestion</button><button class="dtab" role="tab" aria-selected="false" data-src="diagrams/generation-graph.html" data-i18n="nuevamente.d2">Generation graph</button><button class="dtab" role="tab" aria-selected="false" data-src="diagrams/generate-content-sequence.html" data-i18n="nuevamente.d3">Generate content (sequence)</button></div>
+        <div class="dframe"><iframe id="dframe" title="diagram" src="diagrams/component-architecture.html" loading="lazy"></iframe></div>
+        <a class="btn" id="dfull" href="diagrams/component-architecture.html" target="_blank" rel="noopener" data-i18n="ui.fullscreen">Open full screen ↗</a>
+      </div>
+    </div>
+  </section>
+  
+</main>
+<footer>© <span id="year"></span> Jose Luis Dubrez</footer>
+<button class="totop" id="totop" aria-label="Back to top">↑</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
+  <div class="lb-bar">
+    <span class="lb-title" id="lb-title"></span>
+    <button class="lb-close" id="lb-close" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span data-i18n="ui.close">Close</span><kbd aria-hidden="true">Esc</kbd></button>
+  </div>
+  <div class="lb-stage"><img alt=""></div>
+</div>
+<script>window.ES_EXTRA={"nuevamente.badge": "Hackathon en equipo", "nuevamente.tagline": "Plataforma institucional de e-learning que convierte documentos internos en flashcards, quizzes y resúmenes, basados en las fuentes y revisados por un agente revisor.", "nuevamente.problem": "La lectura pasiva de manuales y políticas retiene poco, el diseño instruccional manual es lento y el contenido generado es riesgoso en sectores regulados como salud y fintech por las alucinaciones.", "nuevamente.solution": "Los administradores suben documentos y asignan temas a los estudiantes. Un pipeline LangGraph recupera los fragmentos relevantes, redacta el material en el formato pedido y un agente revisor lo puntúa antes de que lo vea el estudiante, con fuentes citadas.", "nuevamente.h0": "Ciclo de revisión: un agente revisor puntúa fidelidad a las fuentes, calidad pedagógica y formato; si no alcanza los umbrales el redactor reintenta, hasta 3 veces.", "nuevamente.h1": "El contenido que nunca se aprueba se devuelve como requiere revisión en lugar de hacerse pasar por válido.", "nuevamente.h2": "Roles: los estudiantes generan solo para temas asignados; sus resultados pendientes esperan la aprobación del administrador.", "nuevamente.h3": "Cinco formatos de salida (flashcards, quiz, tutorial, resumen, guion) con salida estructurada y fuentes citadas.", "nuevamente.h4": "Cargas seguras: PDF, Markdown y texto con límites de tamaño, páginas y caracteres; los PDF cifrados o escaneados se rechazan con errores claros.", "nuevamente.h5": "Hash de contraseñas con Argon2, sesiones Bearer y límite de intentos de login; originales y contenido aprobado respaldados en OCI Object Storage.", "nuevamente.h6": "Alrededor de 400 tests automatizados sobre el grafo, la API, el almacenamiento en OCI y la interfaz.", "nuevamente.d0": "Arquitectura de componentes", "nuevamente.d1": "Ingesta de documentos", "nuevamente.d2": "Grafo de generación", "nuevamente.d3": "Generar contenido (secuencia)", "nuevamente.role": "Proyecto en equipo, construido durante el hackathon. Mi aporte fue en el backend/API: contratos de generación por tema con manejo de errores, la migración del esquema SQLite a la v4 con un Store de datos centralizado, la generación de contenido por tema con permisos y revisión del administrador, y la creación de temas con documentos.", "ui.role": "Mi aporte", "ui.close": "Cerrar", "ui.back": "Volver al portfolio", "ui.problem": "El problema", "ui.solution": "La solución", "ui.highlights": "Puntos destacados", "ui.diagrams": "Diagramas de arquitectura", "ui.diagrams_hint": "Interactivos: mové, hacé zoom y pasá el mouse sobre los nodos.", "ui.fullscreen": "Abrir en pantalla completa ↗"};</script>
+<script src="../../assets/main.js?v=3"></script>
+<script src="../../assets/project.js?v=6"></script>
+</body>
+</html>
